@@ -4,6 +4,8 @@ main:
     url: /
   - title: "NES"
     url: /nes/
+  - title: "SNES"
+    url: /snes/
   - title: "NDS"
     url: /nds/
   - title: "PSX1"
