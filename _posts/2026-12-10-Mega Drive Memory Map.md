@@ -2,7 +2,7 @@
 title: "MD, MDCD 메모리 맵과 부트 및 롬 파일 구조"
 excerpt: ""
 categories:
-  - MD
+  - md
 classes: wide  
 ---
 
