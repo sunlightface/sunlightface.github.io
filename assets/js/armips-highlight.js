@@ -1,14 +1,14 @@
 /*
- * Syntax highlighting for fenced armips, nessnes, and mips code blocks.
+ * Syntax highlighting for fenced armips, slfa, nessnes (legacy), and mips code blocks.
  * Runs in the browser so GitHub Pages does not need a custom Jekyll plugin.
  * armips syntax: https://github.com/Kingcom/armips/blob/master/Readme.md
- * nessnes extensions follow the examples in this site's NES posts.
+ * slfa extensions follow the examples in this site's NES posts.
  * This colors source text; it does not assemble or validate instructions.
  */
 (function () {
   "use strict";
 
-  var languages = ["armips", "nessnes", "mips"];
+  var languages = ["armips", "slfa", "nessnes", "mips"];
   var mipsRegister = /^\$?(?:zero|at|[vk][01]|a[0-3]|t[0-9]|s[0-8]|gp|sp|fp|ra|hi|lo|[rf]?(?:[12]?[0-9]|3[01]))$/i;
   var armRegister = /^(?:r(?:1[0-5]|[0-9])|sp|lr|pc|cpsr(?:_[a-z]+)?|spsr(?:_[a-z]+)?)$/i;
   var nesRegister = /^(?:a|x|y|s|sp|d|db|dbr|pb|pbr)$/i;
@@ -52,7 +52,7 @@
     if (architecture === "nes") return nesRegister.test(value);
     if (architecture === "mips") return mipsRegister.test(value);
     if (architecture === "arm") return armRegister.test(value);
-    return mipsRegister.test(value) || armRegister.test(value);
+    return mipsRegister.test(value) || armRegister.test(value) || nesRegister.test(value);
   }
 
   function highlight(source, language) {

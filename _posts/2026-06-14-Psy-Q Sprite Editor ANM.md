@@ -248,7 +248,7 @@ Sprite Entry: 00 A8 80 80 40 7C 8E 00 40 00 38 00 00 00 01 00 00 10 00 10
 
 **어셈블리 코드**
 
-```
+```text
 TEXT:80060AF8 GsSortFastSprite:                        
 TEXT:80060AF8                                          
 TEXT:80060AF8                 move    $t3, $a0
@@ -478,7 +478,7 @@ void GsSortFastSprite(u32 a0, u32 a1, u32 a2)
 
 즉 이 ANM 자체는 출력 좌표에 추가 보정을 주지 않는다. 이후 게임 코드는 이 ANM 좌표에 게임 쪽 기준 좌표를 더해 렌더링용 sprite 좌표를 만든다.  그 결과 GsSortFastSprite 진입 시점의 a0 메모리는 다음 값을 가지고 있었다.
 
-```
+```text
 80060AF8  move  $t3, $a0
 80060B5C  lhu   $a1, 6($t3)   ; Y = a0 + 0x06
 80060B6C  lhu   $v0, 4($t3)   ; X = a0 + 0x04
@@ -501,7 +501,7 @@ void GsSortFastSprite(u32 a0, u32 a1, u32 a2)
 
 GPU packet의 XY word는 Y를 상위 16비트, X를 하위 16비트에 넣는다.
 
-```
+```text
 80060B94  addu  $v0, $v1      ; X += word_8009DB6C
 80060B98  addu  $a1, $a0      ; Y += word_8009DB6E
 80060B9C  andi  $v0, 0xFFFF   ; X를 16비트로 정리
